@@ -1,0 +1,138 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* The following options are described in HomeworkOptionsAnnotated.sas in compass.
+5             Please refer to that file to determine which settings you wish to use or modify
+6             for your report.
+7          */
+8          *ods html close;
+9          *options nodate nonumber leftmargin=1in rightmargin=1in;
+10         *title;
+11         *ods escapechar="~";
+12         *ods graphics on / width=4in height=3in;
+13         *ods rtf file='FileNameWithFullPath.rtf'
+14                 nogtitle startpage=no;
+15         *ods noproctitle;
+16
+17         /* The raw data in abalone.data is from
+18
+19            https://archive.ics.uci.edu/ml/datasets/abalone
+20
+21            from the UCI Machine Learning Repository.
+22
+23            Dua, D. and Graff, C. (2019). UCI Machine Learning Repository [http://archive.ics.uci.edu/ml].
+24            Irvine, CA: University of California, School of Information and Computer Science.
+25         */
+26         options nodate nonumber leftmargin=1in rightmargin=1in;
+NOTE: Option LEFTMARGIN changed to 1IN.
+NOTE: Option RIGHTMARGIN changed to 1IN.
+27         title "Final Project";
+28         ods escapechar="~";
+29         ods graphics on / width=4in height=3in;
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+30         ods rtf file='Yilun Fu FinalProject.rtf'
+31                 nogtitle startpage=no;
+32         ods noproctitle;
+33
+34         data abalone;
+35         	infile datalines dlm=',';
+36         	input sex $ length diameter height whole_weight meat_weight gut_weight shell_weight rings;
+37         datalines;
+138        ;
+139        run;
+NOTE: DATA WORK.ABALONE
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ABALONE has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        ods text="Question 1";
+142        ods text="~n";
+143        ods text="This is a general descriptive overview of the sizes and weights of abalone by sex.";
+144
+145        proc sgscatter data=abalone;
+146        matrix Length Diameter  Height  / group=sex diagonal=(histogram kernel);
+147        run;
+NOTE: PROC SGSCATTER data=WORK.ABALONE
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter.svg
+148        ods text="It is easy to notice that infant has minimum length, diameter and height compared to female or male.";
+149
+150        proc sgplot data=abalone;
+151            vbox Length / category=sex;
+152        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot.svg
+153
+154        ods text="From this box plot of variable 'length', there is no such big difference bewtween male and female. However, infant
+155         has noticeable relatively low length.";
+156
+157        proc sgplot data=abalone;
+158            vbox Diameter/ category=sex;
+159        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot1.svg
+160        ods text="As for diameter, just like length and there is no such big difference bewtween male and female. Maybe the diameter of female is slightly
+161         than that of male. But infant has noticeable relatively low diameter compared to female or male.";
+162
+163        proc sgplot data=abalone;
+164            vbox Height / category=sex;
+165        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot2.svg
+166
+167        ods text="Similar conclusion for height ,there is no such big difference bewtween male and female. But infant has noticeable relatively low height compared to female or male.";
+168
+169        ods text="~n";
+170
+171        ods text="We can conclude that noticeable difference in sizes between infant and female or male can be observed. While there is nearly no difference bewtween
+172        female and male.";
+173
+174        proc sgscatter data=abalone;
+175        matrix whole_weight meat_weight  gut_weight shell_weight / group=sex diagonal=(histogram kernel);
+176        run;
+NOTE: PROC SGSCATTER data=WORK.ABALONE
+
+NOTE: PROC SGSCATTER output written to: ./ods_output/sgscatter1.svg
+177        ods text="It can be noticed that infant has minimum weights compared to female or male.";
+178
+179        proc sgplot data=abalone;
+180            vbox whole_weight/ category=sex;
+181        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot3.svg
+182        ods text="From the boxplot of whole_weight, infant has the lowest height while difference between female and male can not be easily detected.";
+183
+184        proc sgplot data=abalone;
+185            vbox meat_weight/ category=sex;
+186        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot4.svg
+187        ods text="It can be noticed that infant has lower meat weight compared to female or male.";
+188        proc sgplot data=abalone;
+189            vbox gut_weight/ category=sex;
+190        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot5.svg
+191        ods text="It can be noticed that infant has lower gut weight compared to female or male. Male abalones have some extreme large values.";
+192
+193        proc sgplot data=abalone;
+194            vbox shell_weight/ category=sex;
+195        run;
+NOTE: PROC SGPLOT data=WORK.ABALONE
+
+NOTE: PROC SGPLOT output written to: ./ods_output/sgplot6.svg
+196
+197        ods text="Just like other weights, infant has lower shell weight compared to female or male.";
+198
+199        ods text="In conclusion, there are noticeable differences in sizes (e.g. lengths, widths, heights) and weights for the three sexes (female, male and infant).";

@@ -1,0 +1,249 @@
+                                                     Final Project
+
+------------------------------------------------------------------------------------------------------------------------
+|                            |         length          |        diameter         |         height          |whole_weig-|
+|                            |-------------------------+-------------------------+-------------------------|    ht     |
+|                            |    Mean    |     N      |    Mean    |     N      |    Mean    |     N      |   Mean    |
+|----------------------------+------------+------------+------------+------------+------------+------------+-----------|
+|sex                         |            |            |            |            |            |            |           |
+|----------------------------|            |            |            |            |            |            |           |
+|F                           |        0.60|       27.00|        0.48|       27.00|        0.16|       27.00|       1.16|
+|----------------------------+------------+------------+------------+------------+------------+------------+-----------|
+|I                           |        0.39|       29.00|        0.29|       29.00|        0.10|       29.00|       0.33|
+|----------------------------+------------+------------+------------+------------+------------+------------+-----------|
+|M                           |        0.57|       44.00|        0.45|       44.00|        0.15|       44.00|       1.01|
+------------------------------------------------------------------------------------------------------------------------
+(CONTINUED)
+
+                                                     Final Project
+
+                   ----------------------------------------------------------------------------------
+                   |                            |      whole_weight       |          rings          |
+                   |                            |-------------------------+-------------------------|
+                   |                            |    Mean    |     N      |    Mean    |     N      |
+                   |----------------------------+------------+------------+------------+------------|
+                   |sex                         |            |            |            |            |
+                   |----------------------------|            |            |            |            |
+                   |F                           |        1.16|       27.00|       12.07|       27.00|
+                   |----------------------------+------------+------------+------------+------------|
+                   |I                           |        0.33|       29.00|        7.07|       29.00|
+                   |----------------------------+------------+------------+------------+------------|
+                   |M                           |        1.01|       44.00|       10.86|       44.00|
+                   ----------------------------------------------------------------------------------
+
+
+                                                     Final Project
+
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              sex              3  F I M   
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                            Dependent Variable: meat_weight                      
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   7      5.38354667   0.76907810    241.92    <.0001
+                       Error                  92      0.29247792   0.00317911                    
+                       Corrected Total        99      5.67602459                                 
+
+                                    R-Square  Coeff Var  Root MSE  meat_weight Mean
+                                    --------  ---------  --------  ----------------
+                                    0.948471   15.45984  0.056384          0.364710
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          length               1  4.47583963   4.47583963   1407.89    <.0001
+                          diameter             1  0.00649860   0.00649860      2.04    0.1562
+                          height               1  0.00244214   0.00244214      0.77    0.3831
+                          whole_weight         1  0.77353031   0.77353031    243.32    <.0001
+                          rings                1  0.12380247   0.12380247     38.94    <.0001
+                          sex                  2  0.00143353   0.00071676      0.23    0.7986
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          length               1   0.00971851   0.00971851      3.06    0.0837
+                          diameter             1   0.00794615   0.00794615      2.50    0.1173
+                          height               1   0.00054540   0.00054540      0.17    0.6797
+                          whole_weight         1   0.80374913   0.80374913    252.82    <.0001
+                          rings                1   0.12185437   0.12185437     38.33    <.0001
+                          sex                  2   0.00143353   0.00071676      0.23    0.7986
+
+
+                                                     Final Project
+
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              sex              3  F I M   
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                            Dependent Variable: meat_weight                      
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   7      5.38354667   0.76907810    241.92    <.0001
+                       Error                  92      0.29247792   0.00317911                    
+                       Corrected Total        99      5.67602459                                 
+
+                                    R-Square  Coeff Var  Root MSE  meat_weight Mean
+                                    --------  ---------  --------  ----------------
+                                    0.948471   15.45984  0.056384          0.364710
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          length               1  4.47583963   4.47583963   1407.89    <.0001
+                          diameter             1  0.00649860   0.00649860      2.04    0.1562
+                          height               1  0.00244214   0.00244214      0.77    0.3831
+                          whole_weight         1  0.77353031   0.77353031    243.32    <.0001
+                          rings                1  0.12380247   0.12380247     38.94    <.0001
+                          sex                  2  0.00143353   0.00071676      0.23    0.7986
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          length               1   0.00971851   0.00971851      3.06    0.0837
+                          diameter             1   0.00794615   0.00794615      2.50    0.1173
+                          height               1   0.00054540   0.00054540      0.17    0.6797
+                          whole_weight         1   0.80374913   0.80374913    252.82    <.0001
+                          rings                1   0.12185437   0.12185437     38.33    <.0001
+                          sex                  2   0.00143353   0.00071676      0.23    0.7986
+
+
+                                                     Final Project
+
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              sex              3  F I M   
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                            Dependent Variable: meat_weight                      
+
+                       Source                 DF  Sum of Squares  Mean Square   F Value    Pr > F
+                       ---------------  --------  --------------  -----------  --------  --------
+                       Model                   6      5.37560053   0.89593342    277.35    <.0001
+                       Error                  93      0.30042406   0.00323037                    
+                       Corrected Total        99      5.67602459                                 
+
+                                    R-Square  Coeff Var  Root MSE  meat_weight Mean
+                                    --------  ---------  --------  ----------------
+                                    0.947071   15.58397  0.056836          0.364710
+
+                          Source              DF   Type I SS  Mean Square   F Value    Pr > F
+                          ------------  --------  ----------  -----------  --------  --------
+                          length               1  4.47583963   4.47583963   1385.55    <.0001
+                          height               1  0.00526221   0.00526221      1.63    0.2050
+                          whole_weight         1  0.74577565   0.74577565    230.86    <.0001
+                          rings                1  0.14735621   0.14735621     45.62    <.0001
+                          sex                  2  0.00136682   0.00068341      0.21    0.8097
+
+                          Source              DF  Type III SS  Mean Square   F Value    Pr > F
+                          ------------  --------  -----------  -----------  --------  --------
+                          length               1   0.00177238   0.00177238      0.55    0.4607
+                          height               1   0.00148999   0.00148999      0.46    0.4987
+                          whole_weight         1   0.81423150   0.81423150    252.06    <.0001
+                          rings                1   0.13995204   0.13995204     43.32    <.0001
+                          sex                  2   0.00136682   0.00068341      0.21    0.8097
+
+                                                  Parameter Estimates                       
+
+                            Parameter           Estimate  Standard Error   t Value  Pr > |t|
+                            ------------  --------------  --------------  --------  --------
+                            Intercept      0.068891527 B      0.04898579      1.41    0.1630
+                            length         0.111478969        0.15050147      0.74    0.4607
+                            height        -0.276604449        0.40727997     -0.68    0.4987
+                            whole_weight   0.492405285        0.03101520     15.88    <.0001
+                            rings         -0.013847454        0.00210381     -6.58    <.0001
+                            sex F         -0.008834360 B      0.01418887     -0.62    0.5351
+                            sex I         -0.005441537 B      0.01751514     -0.31    0.7567
+                            sex M          0.000000000 B               .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                     Final Project
+
+
+                                                   Model Information        
+
+                                            Item                       Value
+                                            ------------------  ------------
+                                            Data Set            WORK.ABALONE
+                                            Distribution               Gamma
+                                            Link Function                Log
+                                            Dependent Variable   meat_weight
+
+                                         Number of Observations Read       100
+                                         Number of Observations Used       100
+
+                                                Class Level Information   
+
+                                              Class       Levels  Values  
+                                              --------  --------  --------
+                                              sex              3  F I M   
+
+                                  Analysis Of Maximum Likelihood Parameter Estimates                                 
+
+                                                              Wald 95% Confidence Limits
+  Parameter                     DF  Estimate  Standard Error         Lower         Upper  Wald Chi-Square  Pr > ChiSq
+  ------------  --------  --------  --------  --------------  ------------  ------------  ---------------  ----------
+  Intercept                      1   -5.1634          0.2292       -5.6126       -4.7142           507.56      <.0001
+  length                         1    8.2677          1.5208        5.2870       11.2483            29.56      <.0001
+  diameter                       1   -1.0401          1.9785       -4.9178        2.8377             0.28      0.5991
+  height                         1    2.1347          1.6854       -1.1687        5.4381             1.60      0.2053
+  whole_weight                   1   -0.2612          0.1379       -0.5315        0.0092             3.59      0.0583
+  rings                          1   -0.0109          0.0087       -0.0280        0.0062             1.56      0.2114
+  sex           F                1   -0.0334          0.0585       -0.1481        0.0812             0.33      0.5677
+  sex           I                1   -0.0055          0.0753       -0.1531        0.1420             0.01      0.9414
+  sex           M                0    0.0000          0.0000        0.0000        0.0000                .           .
+  Scale                          1   18.2216          2.5537       13.8450       23.9816                             
+
+                             Note: The scale parameter was estimated by maximum likelihood.
+
+                                        Criteria For Assessing Goodness Of Fit         
+
+                                Criterion                       DF      Value  Value/DF
+                                ------------------------  --------  ---------  --------
+                                Deviance                        92     5.5382    0.0602
+                                Scaled Deviance                 92   100.9144    1.0969
+                                Pearson Chi-Square              92     5.5571    0.0604
+                                Scaled Pearson X2               92   101.2596    1.1006
+                                Log Likelihood                       134.3849          
+                                Full Log Likelihood                  134.3849          
+                                AIC (smaller is better)             -250.7698          
+                                AICC (smaller is better)            -248.7698          
+                                BIC (smaller is better)             -227.3233          
+
+                                           LR Statistics For Type 1 Analysis            
+
+                                Source        Deviance        DF  Chi-Square  Pr > ChiSq
+                                ------------  --------  --------  ----------  ----------
+                                Intercept      62.3953                                  
+                                length          5.9789         1      243.36      <.0001
+                                diameter        5.8868         1        1.57      0.2106
+                                height          5.8716         1        0.26      0.6090
+                                whole_weight    5.6519         1        3.85      0.0497
+                                rings           5.5561         1        1.72      0.1891
+                                sex             5.5382         2        0.33      0.8495
+
+                                           LR Statistics For Type 3 Analysis       
+
+                                     Source              DF  Chi-Square  Pr > ChiSq
+                                     ------------  --------  ----------  ----------
+                                     length               1       26.40      <.0001
+                                     diameter             1        0.28      0.5990
+                                     height               1        1.61      0.2050
+                                     whole_weight         1        3.46      0.0627
+                                     rings                1        1.53      0.2155
+                                     sex                  2        0.33      0.8495

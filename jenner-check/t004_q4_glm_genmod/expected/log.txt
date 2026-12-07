@@ -1,0 +1,167 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* The following options are described in HomeworkOptionsAnnotated.sas in compass.
+5             Please refer to that file to determine which settings you wish to use or modify
+6             for your report.
+7          */
+8          *ods html close;
+9          *options nodate nonumber leftmargin=1in rightmargin=1in;
+10         *title;
+11         *ods escapechar="~";
+12         *ods graphics on / width=4in height=3in;
+13         *ods rtf file='FileNameWithFullPath.rtf'
+14                 nogtitle startpage=no;
+15         *ods noproctitle;
+16
+17         /* The raw data in abalone.data is from
+18
+19            https://archive.ics.uci.edu/ml/datasets/abalone
+20
+21            from the UCI Machine Learning Repository.
+22
+23            Dua, D. and Graff, C. (2019). UCI Machine Learning Repository [http://archive.ics.uci.edu/ml].
+24            Irvine, CA: University of California, School of Information and Computer Science.
+25         */
+26         options nodate nonumber leftmargin=1in rightmargin=1in;
+NOTE: Option LEFTMARGIN changed to 1IN.
+NOTE: Option RIGHTMARGIN changed to 1IN.
+27         title "Final Project";
+28         ods escapechar="~";
+29         ods graphics on / width=4in height=3in;
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+30         ods rtf file='Yilun Fu FinalProject.rtf'
+31                 nogtitle startpage=no;
+32         ods noproctitle;
+33
+34         data abalone;
+35         	infile datalines dlm=',';
+36         	input sex $ length diameter height whole_weight meat_weight gut_weight shell_weight rings;
+37         datalines;
+138        ;
+139        run;
+NOTE: DATA WORK.ABALONE
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ABALONE has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        ods text="Question 4";
+142        ods text="~n";
+143
+144        ods text="In this part, we want to understand how final meat weight is related to dimensions, whole weight, age(rings), and sex.";
+145
+146        ods text="Let's try general linear model first.";
+147
+148        /* get cell means and counts for sex */
+149        proc tabulate data=abalone;
+150        	class sex;
+151        	var length diameter height whole_weight rings;
+152        	table sex,
+153        		(length diameter height whole_weight rings)*(mean n);
+154        run;
+NOTE: PROC TABULATE
+155
+156        ods text="From the table above, clearly, there is quite a bit of variation in the cell means. However, we only have one categorical predictor, so we
+157         can still the normal means(cell means) rather than least squares means.";
+158
+159        proc glm data=abalone  plots=diagnostics;
+160        	class sex;
+161        	model meat_weight=length diameter height whole_weight rings sex ;
+162        	output out=diagnostics_glm cookd= cd;
+163        run;
+164        ods text="~n";
+165        ods text="This model works great with a very small p value based on F statistic and R Square is 0.955808, which is pretty good. All of the predictors
+166        we considered perform great with small p value based on both of the Type I and Type III error.";
+167
+168        ods text="As for the fit diagnostics plots. It looks like the residuals start to spread out as predicted value increases.
+169        Therefore the constant variance assumption may be violated. It's possible that a log-transformation or square root of meat weight would
+170        reduce the heteroscedasticity.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+171        ods text="~n";
+172        ods text="As for the leverage plot, there is one point that has large leverage. So we can consider to remove that specific data point.
+173        Also, we notice there is one point with a large cooks distance. All other points look great. The quantile plot is not too far from straight except some
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+174         points at the two sides and the histogram is not too far from bell-shaped, so the normality assumption should be fine.";
+175
+176        ods text="~n";
+177
+178        * look at points with Cook distance greater than 1;
+179        proc print data=diagnostics_glm;
+NOTE: PROC GLM data=WORK.ABALONE
+
+NOTE: OUTPUT dataset written to: WORK.DIAGNOSTICS_GLM
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+180        	where cd > 1;
+181        run;
+NOTE: PROC PRINT data=WORK.DIAGNOSTICS_GLM
+
+NOTE: No observations were selected from data set WORK.DIAGNOSTICS_GLM.
+182        ods text="We get to know that observation 2052 is a high influential point. Remove that and re-try the model.";
+183
+184        * re-fit the model;
+185        proc glm data=diagnostics_glm  plots=diagnostics;
+186        	class sex;
+187        	where cd<1;
+188        	model meat_weight=length diameter height whole_weight rings sex ;
+189        run;
+190        ods text="R square is a little bit higher with 0.956126. But the predictor of diameter becomes not significant. So remove this predictor and re-fit
+191         the model.";
+192
+193         * remove diameter;
+194        proc glm data=diagnostics_glm;
+NOTE: PROC GLM data=WORK.DIAGNOSTICS_GLM
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+195        	class sex;
+196        	where cd<1;
+197        	model meat_weight=length height whole_weight rings sex/ solution ;
+198        run;
+199
+200        ods text="~n";
+201        ods text="Now all of the predictors look great with high significance. And the R square is 0.956100.";
+202        ods text="The expected meat weight will increase 0.17 if length increases 1 unit and 0.456 if whole_weight increases 1 unit.
+203        But the expected meat weight decreases -.297 for 1 unit increase in height and -.0098 for 1 unit increase in rings. As for sex,
+204        the expected meat weight will decrease -.0091 of being female than male. And decrease -.0041 of being infant than male for abalones.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+205
+206        ods text="~n";
+207        ods text="Let's consider gamma model with log link. And check if that model works better.";
+208        proc genmod data=abalone plots=(stdreschi stdresdev);
+NOTE: PROC GLM data=WORK.DIAGNOSTICS_GLM
+
+NOTE: PROC GLM ODS Graphics generated.
+NOTE: PROC GLM statement used.
+209        	class sex;
+210        	model meat_weight=length diameter height whole_weight rings sex/ dist=gamma link=log type1 type3;
+211        	output out = gammares pred = predbp stdresdev = sdevres;
+212        run;
+NOTE: PROC GENMOD data=WORK.ABALONE
+
+NOTE: Algorithm converged.
+NOTE: ODS plot written: ./ods_output/genmod_stdpearsonresidualplot.svg
+NOTE: ODS plot written: ./ods_output/genmod_stddevianceresidualplot.svg
+NOTE: PROC GENMOD ODS Graphics generated.
+NOTE: OUTPUT dataset 'WORK.GAMMARES' created with 100 observations.
+213
+214        ods text="As we mentioned, this is a gamma model with log link. The Scaled Deviance is roughly 1 so no need to consider overdispersion problem.
+215        The type 1 and type 3 analyses tell us that the length, diameter, height, whole_weight, rings and sex all have a significant relationship with
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+216         meat weight. Since all six predictors are significant, this is the final model.";
+217
+218        ods text="~n";
+219        ods text="Specifically, we would expect meat weight to be multiplied by exp(4.5453) if length increase 1 unit. And
+220        meat weight to be multiplied by exp(2.5323) if diameter increase 1 unit. And meat weight to be multiplied by exp(1.5853) if
+221        height increase 1 unit. But the expected meat weight will increase exp(-0.0682) which is less than 1 if whole_weight increases 1 unit. And increase
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+222         exp(-0.0159) if rings increases 1 unit. What's more, we would expect meat weight to increase exp(-0.0252) of being female than male. And exp(-0.0318)
+223          of being female compared to male.";
+224        ods text="However, we will still use the general linear model since it has lower AIC and BIC.";
+NOTE: ODS plot written: ./ods_output/glm_diagnostics.svg
+NOTE: ODS plot written: ./ods_output/glm_diagnostics1.svg

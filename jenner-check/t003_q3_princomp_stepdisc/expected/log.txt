@@ -1,0 +1,138 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* The following options are described in HomeworkOptionsAnnotated.sas in compass.
+5             Please refer to that file to determine which settings you wish to use or modify
+6             for your report.
+7          */
+8          *ods html close;
+9          *options nodate nonumber leftmargin=1in rightmargin=1in;
+10         *title;
+11         *ods escapechar="~";
+12         *ods graphics on / width=4in height=3in;
+13         *ods rtf file='FileNameWithFullPath.rtf'
+14                 nogtitle startpage=no;
+15         *ods noproctitle;
+16
+17         /* The raw data in abalone.data is from
+18
+19            https://archive.ics.uci.edu/ml/datasets/abalone
+20
+21            from the UCI Machine Learning Repository.
+22
+23            Dua, D. and Graff, C. (2019). UCI Machine Learning Repository [http://archive.ics.uci.edu/ml].
+24            Irvine, CA: University of California, School of Information and Computer Science.
+25         */
+26         options nodate nonumber leftmargin=1in rightmargin=1in;
+NOTE: Option LEFTMARGIN changed to 1IN.
+NOTE: Option RIGHTMARGIN changed to 1IN.
+27         title "Final Project";
+28         ods escapechar="~";
+29         ods graphics on / width=4in height=3in;
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+30         ods rtf file='Yilun Fu FinalProject.rtf'
+31                 nogtitle startpage=no;
+32         ods noproctitle;
+33
+34         data abalone;
+35         	infile datalines dlm=',';
+36         	input sex $ length diameter height whole_weight meat_weight gut_weight shell_weight rings;
+37         datalines;
+138        ;
+139        run;
+NOTE: DATA WORK.ABALONE
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ABALONE has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        ods text="Question 3";
+142        ods text="~n";
+143
+144        ods text="The wholesaler believes that the infant abalone are very different in size and weight characteristics from female
+145        and male abalone, but that female and male abalone are not very different in size and weight.";
+146        ods text="~n";
+147        ods text="In this part we want to distinguish between the three sexes based on dimensions and weights. Lat's try PCA first.";
+148
+149        * Try PCA;
+150        ods text="Perform a correlation-based principal components analysis.";
+151
+152        proc princomp data=abalone;
+153            ods select Screeplot Eigenvalues Eigenvectors;
+154        run;
+NOTE: PROC PRINCOMP data=WORK.ABALONE
+
+NOTE: Eigenvalues of the Correlation Matrix:
+NOTE:   Prin1: Eigenvalue=6.958069  Proportion=0.8698  Cumulative=0.8698
+NOTE:   Prin2: Eigenvalue=0.629555  Proportion=0.0787  Cumulative=0.9485
+NOTE:   Prin3: Eigenvalue=0.198302  Proportion=0.0248  Cumulative=0.9732
+NOTE:   Prin4: Eigenvalue=0.078802  Proportion=0.0099  Cumulative=0.9831
+NOTE:   Prin5: Eigenvalue=0.075122  Proportion=0.0094  Cumulative=0.9925
+NOTE:   Prin6: Eigenvalue=0.051081  Proportion=0.0064  Cumulative=0.9989
+NOTE:   Prin7: Eigenvalue=0.007072  Proportion=0.0009  Cumulative=0.9998
+NOTE:   Prin8: Eigenvalue=0.001997  Proportion=0.0002  Cumulative=1.0000
+NOTE: Eigenvectors:
+NOTE:   Variable          Prin1      Prin2      Prin3      Prin4      Prin5      Prin6      Prin7      Prin8
+NOTE:   length          0.366085   -0.125768   -0.449040    0.354006   -0.228422    0.099057    0.678153   -0.036429
+NOTE:   diameter        0.369202   -0.076535   -0.402079    0.255810   -0.268173    0.171454   -0.726771    0.034879
+NOTE:   height          0.360679    0.044357   -0.478835   -0.603824    0.474223   -0.221100    0.004566    0.016229
+NOTE:   whole_weight    0.372805   -0.129821    0.316250   -0.101280   -0.023221    0.060796   -0.025619   -0.853815
+NOTE:   meat_weight     0.349244   -0.383632    0.342075    0.227654    0.567130    0.370240    0.002199    0.321394
+NOTE:   gut_weight      0.366227   -0.137154    0.294563    0.159649   -0.151847   -0.814370   -0.031908    0.218029
+NOTE:   shell_weight    0.363965    0.152028    0.300635   -0.515447   -0.503832    0.327407    0.100711    0.342295
+NOTE:   rings           0.268392    0.877728    0.115040    0.302292    0.227903    0.027169    0.008310   -0.014028
+NOTE: Number of Observations: 100
+NOTE: Analysis based on Correlation Matrix
+NOTE: ODS plot written: ./ods_output/princomp_scree.svg
+NOTE: PROC PRINCOMP ODS Graphics generated.
+NOTE: PROC PRINCOMP completed.
+155
+156        ods text="To retain 80% of the variation in the original variables, we would need to keep the first 1 principal component. The average eigenvalue
+157        is 1, so we would also choose 1 component based on the average eigenvalue criterion. The scree plot becomes fairly flat
+158        after the third component, so we would choose 3 based on this criterion. A case could also be made for one
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+159        component based on the scree plot given the large drop from the first to the second component and then much
+160        smaller drop from the second to the third. We choose to have 1 component.";
+161
+162        ods text="~n";
+163        ods text="Looking at the first component, all of the coefficients are positive. All parameters in size and weight are around
+164         0.36 or 0.37, so this is basically a weighted average of the measurements. The measurements with largest
+165        coefficients have the most impact, but all have a positive relationship.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+166
+167        ods text="~n";
+168        ods text="In this case, PCA will not help us to distinguish between the three sexes.";
+169
+170        * stepwise discriminant analysis;
+171        ods text="~n";
+172        ods text="Let's try stepwise discriminant analysis.";
+173
+174        proc stepdisc data=abalone sle=.05 sls=.05;
+175           	class sex;
+176           	var length--shell_weight;
+177        	ods select Summary;
+178        run;
+NOTE: PROC STEPDISC data=WORK.ABALONE method=Stepwise
+
+179
+180        ods text="The stepwise procedure keep the predictors of diameter, gut_weight, meat_weight, height, length and whole_weight. Only remove
+181         Shell weight.";
+182
+183        proc discrim data=abalone crossvalidate crosslisterr manova pool=test;
+184        	class sex;
+185        	var length--gut_weight;
+186        	priors prop;
+187        	ods select ChiSq MultStat ClassifiedCrossVal ErrorCrossVal;
+188        run;
+NOTE: PROC DISCRIM data=WORK.ABALONE method=Normal pool=Test
+
+189
+190        ods text="Based on the Test of Homogeneity of Within Covariance Matrices, we use QDA in this case.";
+191        ods text="23.79 percent of females are correctly classified. 86.59 percent of infants are correctly classified which is a pretty high rate.
+192         49.61 percent of the males are correctly classified, not that bad. As we can see, the error rate of infants is the lowest, and it's much better hard
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+193          to well classify female or male. Among the three, females classification performs the worst.";

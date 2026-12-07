@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-07T05:25:10.182046Z",
+  "_captured_run_id": "r_04c23f618b954cf98a4fd30f7d52eb60",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ABALONE has 100 observations and 9 variables.",
+    "NOTE: The data set WORK.ABALONE_CLEANED has 100 observations and 9 variables.",
+    "NOTE: The data set WORK.OUTS has 100 observations and 11 variables.",
+    "NOTE: The data set WORK.ABALONE_EXP has 100 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

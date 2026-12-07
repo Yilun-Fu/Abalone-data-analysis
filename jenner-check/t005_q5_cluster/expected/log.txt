@@ -1,0 +1,228 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* The following options are described in HomeworkOptionsAnnotated.sas in compass.
+5             Please refer to that file to determine which settings you wish to use or modify
+6             for your report.
+7          */
+8          *ods html close;
+9          *options nodate nonumber leftmargin=1in rightmargin=1in;
+10         *title;
+11         *ods escapechar="~";
+12         *ods graphics on / width=4in height=3in;
+13         *ods rtf file='FileNameWithFullPath.rtf'
+14                 nogtitle startpage=no;
+15         *ods noproctitle;
+16
+17         /* The raw data in abalone.data is from
+18
+19            https://archive.ics.uci.edu/ml/datasets/abalone
+20
+21            from the UCI Machine Learning Repository.
+22
+23            Dua, D. and Graff, C. (2019). UCI Machine Learning Repository [http://archive.ics.uci.edu/ml].
+24            Irvine, CA: University of California, School of Information and Computer Science.
+25         */
+26         options nodate nonumber leftmargin=1in rightmargin=1in;
+NOTE: Option LEFTMARGIN changed to 1IN.
+NOTE: Option RIGHTMARGIN changed to 1IN.
+27         title "Final Project";
+28         ods escapechar="~";
+29         ods graphics on / width=4in height=3in;
+NOTE: ODS Graphics is ON (width=4in, height=3in, format=SVG).
+30         ods rtf file='Yilun Fu FinalProject.rtf'
+31                 nogtitle startpage=no;
+32         ods noproctitle;
+33
+34         data abalone;
+35         	infile datalines dlm=',';
+36         	input sex $ length diameter height whole_weight meat_weight gut_weight shell_weight rings;
+37         datalines;
+138        ;
+139        run;
+NOTE: DATA WORK.ABALONE
+
+NOTE: Processing inline DATALINES (100 lines)
+
+NOTE: The data set WORK.ABALONE has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+140
+141        ods text="Question 5";
+142        ods text="~n";
+143
+144        ods text="For this part, we want to group abalone based on size and weight characteristics and check whether
+145        those groups are consistent with the sexes in some way. Also, we can consider using subsets or transformations of the
+146        possible predictors to improve grouping if necessary.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+147
+148        ods text="To do cluster analysis, let's use univariate analysis to identify extreme observations first.";
+149
+150        * use univariate analysis to identify extreme observations;
+151        proc univariate data=abalone;
+152          var length--shell_weight;
+153          ods select ExtremeObs;
+154        run;
+NOTE: PROC UNIVARIATE
+155
+156        ods text="There are 2052 observations have extreme value 1.130 in height. So these data definitly should be moved. As for whole_weight,
+157        there are 237 extreme observations with value 0.0020 which should be also removed. And we also got 164 extreme observations
+158        with value 1.005 for shell_weight.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+159
+160        *remove extreme observations in height, whole_weight and shell_weight;
+161        data abalone_cleaned;
+162          set abalone;
+163          if height < 0.6 and whole_weight > 0.002 and shell_weight < 1;
+164        run;
+NOTE: DATA WORK.ABALONE_CLEANED
+
+
+NOTE: There were 100 observations read from the data set WORK.ABALONE.
+NOTE: The data set WORK.ABALONE_CLEANED has 100 observations and 9 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+165
+166        ods text="After removing the extreme observations, we can start to do clustering analysis. Since all three sizes measurements are labeled in
+167         mm, but in grams for four weight measurements. So standardize these measurements would be a good idea.
+168         Let's use complete linkage and obtain ccc values for number of clusters here.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+169
+170        * variables are on very different scales, so standardize measurements;
+171        * get ccc and pseudo t^2 and F stats and diagnostic plots for average linkage case;
+172
+173        proc cluster data=abalone_cleaned method=average ccc pseudo print=15 outtree=abalone_average plots=all;
+174        	var length diameter height whole_weight meat_weight gut_weight shell_weight;
+175           	copy sex;
+176        	ods select ClusterHistory Dendrogram CccPsfAndPsTSqPlot;
+177        run;
+NOTE: PROC CLUSTER data=WORK.ABALONE_CLEANED method=Average
+
+NOTE: ODS plot written: ./ods_output/cluster_dendrogram.svg
+NOTE: ODS plot written: ./ods_output/cluster_ccc_psf_pst2.svg
+NOTE: PROC CLUSTER ODS Graphics generated.
+NOTE: PROC CLUSTER: 7 variables clustered using Average method
+178
+179        ods text="From the CCC, and pseudo F and t-squared plots, 3 looks like a good choice for the number of clusters based on
+180        each criterion. We see peaks at clusters for the CCC and pseudo F statistics, and we see a pretty big jump from 2
+181        clusters to 3 clusters for the pseudo t-squared statistic.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+182
+183        proc tree data=abalone_average ncl=3 out=outs noprint;
+184           copy sex length -- shell_weight;
+185        run;
+NOTE: PROC TREE data=WORK.ABALONE_AVERAGE
+
+186
+187        proc sort data=outs;
+188        	by cluster;
+189        run;
+NOTE: PROC SORT data=WORK.OUTS
+
+NOTE: There were 100 observations read from the data set WORK.OUTS.
+NOTE: The data set WORK.OUTS has 100 observations and 11 variables.
+NOTE: PROC SORT statement used.
+190
+191        proc means data=outs;
+192        	var length -- shell_weight;
+193        	by cluster;
+194        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+195
+196        ods text="Comparing the clusters, cluster1 has the smallest mean value of length, diameter and height. Cluster3 has all of these three size measurements
+197        with the largest value. The same conclusions can be made for weights, that cluster3 has the largest mean values and then cluster2 and cluster1 the least.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+198
+199        proc freq data=outs;
+200        	tables cluster*sex/ norow;
+201        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+202
+203        ods text="We can see most of the females(63.30 percent) are in cluster1. 81.06 percent of infants are in cluster1, 18.57 percent in cluster2 and
+204         nearly none of them are in cluster3. As for males, 25.33 percent are in cluster1, 61.65 percent in cluster2 and 13.02 percent in cluster3. So cluster3
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+205          has simular number of females and males.";
+206
+207
+208        ods text="From the previous analysis. All the three measurements in size do not perform that obvious difference among clusters. So let's take
+209        the exponential transformation of these three predictors.";
+210
+211        data abalone_exp;
+212        	set abalone_cleaned;
+213        	exp_length = exp(length);
+214        	exp_diameter = exp(diameter);
+215        	exp_height = exp(height);
+216        	whole_weight = whole_weight;
+217        	gut_weight = gut_weight;
+218        	shell_weight = shell_weight;
+219        	meat_weight = meat_weight;
+220        run;
+NOTE: DATA WORK.ABALONE_EXP
+
+
+NOTE: There were 100 observations read from the data set WORK.ABALONE_CLEANED.
+NOTE: The data set WORK.ABALONE_EXP has 100 observations and 12 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+221
+222        * variables are on very different scales, so standardize measurements;
+223        * get ccc and pseudo t^2 and F stats and diagnostic plots for average linkage case;
+224
+225        proc cluster data=abalone_exp method=average ccc pseudo print=15 outtree=abalone_exp_average plots=all;
+226        	var exp_length exp_diameter exp_height whole_weight meat_weight gut_weight shell_weight;
+227           	copy sex;
+228        	ods select ClusterHistory Dendrogram CccPsfAndPsTSqPlot;
+229        run;
+NOTE: PROC CLUSTER data=WORK.ABALONE_EXP method=Average
+
+NOTE: ODS plot written: ./ods_output/cluster_dendrogram.svg
+NOTE: ODS plot written: ./ods_output/cluster_ccc_psf_pst2.svg
+NOTE: PROC CLUSTER ODS Graphics generated.
+NOTE: PROC CLUSTER: 7 variables clustered using Average method
+230
+231        ods text="From the CCC, and pseudo F and t-squared plots, 5 looks like a good choice for the number of clusters based on
+232        each criterion.";
+233
+234        proc tree data=abalone_exp_average ncl=5 out=outs_exp noprint;
+235           copy sex exp_length exp_diameter exp_height whole_weight meat_weight gut_weight shell_weight;
+236        run;
+NOTE: PROC TREE data=WORK.ABALONE_EXP_AVERAGE
+
+237
+238        proc sort data=outs_exp;
+239        	by cluster;
+240        run;
+NOTE: PROC SORT data=WORK.OUTS_EXP
+
+NOTE: There were 100 observations read from the data set WORK.OUTS_EXP.
+NOTE: The data set WORK.OUTS_EXP has 100 observations and 11 variables.
+NOTE: PROC SORT statement used.
+241
+242        proc means data=outs_exp;
+243        	var exp_length exp_diameter exp_height whole_weight meat_weight gut_weight shell_weight;
+244        	by cluster;
+245        run;
+NOTE: PROC MEANS
+NOTE: PROC MEANS statement used.
+246
+247        ods text="exp_length and exp_diameter perform much better and become easier to distinguish, but the differences in exp_height are still small among 5
+248         clusters. Just like the previous clustering version, all of our predictors tend to have larger mean value from cluster1 to cluster5 one by one.";
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+249
+250        proc freq data=outs_exp;
+251        	tables cluster*sex/ norow;
+252        run;
+NOTE: PROC FREQ
+NOTE: PROC FREQ statement used.
+253
+254        ods text="35.56 and 43.45 percent of females are grouped into cluster2 and cluster3 respectively. 69.35 percent of infants are grouped into cluster1.
+255         36.78 and 38.02 percent of males are grouped into cluster2 and cluster3. Also remember they have larger values of measurements if they are
+NOTE: The quoted string currently being processed has become more than 262 bytes long.  You might have unbalanced quotation marks.
+256         in a group with larger cluster number. However, it seems like using the exponential transformation for 3 predictors in
+257         size does not improve the clustering.";

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_q1_size_by_sex",
+  "source_file": "Yilun Fu Final Project.sas",
+  "source_blob_sha": "3ee79602aa1a197a17e57691ef62595f8d04a3d3",
+  "source_commit": "8a236c276dfa1034d9fe68b8c87355ecb0d4e2c1",
+  "notes": "Question 1: sgscatter matrix and sgplot vbox of sizes and weights by sex; data step reads 100 evenly spaced rows of abalone.data inline via datalines, ods rtf path made relative; analysis code unchanged"
+}
